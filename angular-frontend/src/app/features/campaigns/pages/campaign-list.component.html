@@ -1,0 +1,59 @@
+   <div class="campaign-list-container">
+     <div class="campaign-grid" 
+          (scroll)="onScroll()">
+       <mat-card 
+         class="campaign-card" 
+         *ngFor="let campaign of campaigns; trackBy: trackById"
+         (click)="viewCampaignDetails(campaign.campaignId)">
+         
+         <!-- Campaign Header -->
+         <div class="card-header">
+           <h3 class="campaign-title">{{ campaign.prompt }}</h3>
+           <div class="campaign-meta">
+             <span class="campaign-date">{{ campaign.createdAt | date:'short' }}</span>
+             <mat-chip 
+               [class]="'status-badge ' + campaign.status"
+               class="status-chip">
+               {{ campaign.status | titlecase }}
+             </mat-chip>
+           </div>
+         </div>
+         
+         <!-- Campaign Image -->
+         <div class="card-image">
+           <img 
+             *ngIf="campaign.imagePath" 
+             [src]="getImageUrl(campaign.imagePath)" 
+             [alt]="campaign.prompt"
+             (error)="onImageError($event)"
+             loading="lazy">
+           <div *ngIf="!campaign.imagePath" class="image-placeholder">
+             No image generated
+           </div>
+         </div>
+         
+         <!-- Card Actions -->
+         <div class="card-actions">
+           <button 
+             mat-button 
+             class="view-details-button"
+             (click)="viewCampaignDetails(campaign.campaignId); $event.stopPropagation()">
+             View Details
+           </button>
+           <button 
+             mat-icon-button 
+             class="delete-button"
+             (click)="deleteCampaign(campaign.campaignId); $event.stopPropagation()"
+             aria-label="Delete campaign">
+             <mat-icon>delete</mat-icon>
+           </button>
+         </div>
+       </mat-card>
+     </div>
+     
+     <!-- Infinite Scroll Loading Indicator -->
+     <div *ngIf="loadingMore" class="loading-more-indicator">
+       <mat-spinner diameter="32"></mat-spinner>
+       <p>Loading more campaigns...</p>
+     </div>
+   </div>

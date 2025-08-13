@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: candidate-postgres
+    environment:
+      POSTGRES_DB: campaigns
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - candidate-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: candidate-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@solara.ai
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "9090:80"
+    depends_on:
+      - postgres
+    networks:
+      - candidate-network
+
+  nestjs-service:
+    build: ./nestjs-service
+    container_name: candidate-nestjs-service
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: campaigns
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:4200}
+      STABILITY_API_KEY: ${STABILITY_API_KEY}
+    depends_on:
+      - postgres
+    volumes:
+      - ./output:/app/output
+    networks:
+      - candidate-network
+
+  python-generator:
+    build: ./python-generator
+    container_name: candidate-python-generator
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      STABILITY_API_KEY: ${STABILITY_API_KEY}
+      PORT: 8000
+    volumes:
+      - ./output:/app/output
+    networks:
+      - candidate-network
+
+volumes:
+  postgres_data:
+
+networks:
+  candidate-network:
+    driver: bridge

@@ -1,0 +1,410 @@
+   .page-header {
+     margin-bottom: 32px;
+     padding: 0 20px;
+     
+     .page-title {
+       font-size: 2rem;
+       font-weight: 700;
+       color: var(--text-primary);
+       margin-bottom: 8px;
+       line-height: 1.2;
+     }
+     
+     .page-subtitle {
+       font-size: 1.1rem;
+       color: var(--text-secondary);
+       font-weight: 400;
+       line-height: 1.4;
+     }
+   }
+   
+   .filter-section {
+     margin-bottom: 32px;
+     padding: 0 20px;
+     display: flex;
+     align-items: center;
+     gap: 16px;
+     flex-wrap: wrap;
+     
+     .filter-dropdown {
+       min-width: 120px;
+       padding: 8px 12px;
+       
+       .mat-mdc-form-field-wrapper {
+         padding: 0;
+       }
+       
+       .mat-mdc-form-field-infix {
+         padding: 8px 0;
+         min-height: auto;
+       }
+     }
+     
+     .search-field {
+       flex: 1;
+       min-width: 200px;
+       max-width: 400px;
+       
+       .mat-mdc-form-field-wrapper {
+         padding: 0;
+       }
+       
+       .mat-mdc-form-field-infix {
+         padding: 8px 0;
+         min-height: auto;
+       }
+     }
+     
+     .create-campaign-button {
+       margin: 0 8px;
+       padding: 12px 24px;
+       font-weight: 600;
+       border-radius: 8px;
+       min-width: 160px;
+       height: 48px;
+       font-size: 1rem;
+       
+       &:hover {
+         background-color: #e55a2b !important;
+         transform: translateY(-2px);
+         box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+       }
+     }
+   }
+   
+   .campaign-list-container {
+     padding: 0 20px;
+     
+     .campaign-grid {
+       display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+       gap: 24px;
+       margin-bottom: 32px;
+       
+       .campaign-card {
+         background-color: var(--card-bg);
+         border-radius: 12px;
+         overflow: hidden;
+         transition: all 0.3s ease;
+         border: 1px solid var(--card-border);
+         box-shadow: var(--card-shadow);
+         
+         &:hover {
+           transform: translateY(-4px);
+           box-shadow: var(--card-shadow-hover);
+           border-color: var(--card-border-hover);
+         }
+         
+         .card-header {
+           padding: 20px 20px 16px;
+           
+           .campaign-title {
+             font-size: 1.1rem;
+             font-weight: 600;
+             color: var(--text-primary);
+             margin-bottom: 12px;
+             line-height: 1.4;
+             display: -webkit-box;
+             -webkit-line-clamp: 2;
+             -webkit-box-orient: vertical;
+             overflow: hidden;
+             min-height: 2.8em;
+           }
+           
+           .campaign-meta {
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             margin-bottom: 16px;
+             
+             .campaign-date {
+               font-size: 0.9rem;
+               color: var(--text-secondary);
+               font-weight: 500;
+             }
+             
+             .status-badge {
+               padding: 4px 12px;
+               border-radius: 20px;
+               font-size: 0.8rem;
+               font-weight: 600;
+               text-transform: uppercase;
+               letter-spacing: 0.5px;
+               
+               &.completed {
+                 background-color: #4caf50;
+                 color: white;
+               }
+               
+               &.processing {
+                 background-color: #ff9800;
+                 color: white;
+               }
+               
+               &.pending {
+                 background-color: #2196f3;
+                 color: white;
+               }
+               
+               &.failed {
+                 background-color: #f44336;
+                 color: white;
+               }
+             }
+           }
+         }
+         
+         .card-image {
+           position: relative;
+           height: 200px;
+           overflow: hidden;
+           
+           img {
+             width: 100%;
+             height: 100%;
+             object-fit: cover;
+             transition: transform 0.3s ease;
+           }
+           
+           &:hover img {
+             transform: scale(1.05);
+           }
+           
+           .image-placeholder {
+             width: 100%;
+             height: 100%;
+             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             color: var(--text-secondary);
+             font-size: 0.9rem;
+           }
+         }
+         
+         .card-actions {
+           padding: 16px 20px;
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           gap: 12px;
+           
+           .view-details-button {
+             flex: 1;
+             padding: 10px 16px;
+             font-weight: 500;
+             border-radius: 6px;
+             
+             &:hover {
+               background-color: var(--button-hover-bg);
+             }
+           }
+           
+           .delete-button {
+             padding: 8px;
+             min-width: 40px;
+             height: 40px;
+             border-radius: 6px;
+             color: #f44336;
+             
+             &:hover {
+               background-color: rgba(244, 67, 54, 0.1);
+             }
+           }
+         }
+       }
+     }
+   }
+   
+   .empty-state-content {
+     text-align: center;
+     padding: 80px 20px;
+     max-width: 500px;
+     margin: 0 auto;
+     
+     .empty-icon-wrapper {
+       margin-bottom: 32px;
+       
+       .empty-icon {
+         width: 80px;
+         height: 80px;
+         color: var(--text-secondary);
+         opacity: 0.6;
+       }
+     }
+     
+     .empty-state-title {
+       font-size: 1.5rem;
+       font-weight: 600;
+       color: var(--text-primary);
+       margin-bottom: 16px;
+       line-height: 1.3;
+     }
+     
+     .empty-state-description {
+       font-size: 1rem;
+       color: var(--text-secondary);
+       margin-bottom: 32px;
+       line-height: 1.5;
+     }
+     
+     .create-first-campaign-button {
+       padding: 16px 32px;
+       font-size: 1.1rem;
+       font-weight: 600;
+       border-radius: 12px;
+       min-width: 200px;
+       height: 56px;
+       
+       &:hover {
+         background-color: #e55a2b !important;
+         transform: translateY(-2px);
+         box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+       }
+     }
+   }
+   
+
+   .mobile-loading-indicator {
+     text-align: center;
+     padding: 32px 20px;
+     color: var(--text-secondary);
+     
+     p {
+       margin-top: 16px;
+       font-size: 0.9rem;
+       font-weight: 500;
+     }
+   }
+   
+   
+   /* Mobile-first responsive design */
+   @media (max-width: 600px) {
+     .page-header {
+       margin-bottom: 24px;
+       padding: 0 16px;
+       
+       .page-title {
+         font-size: 1.75rem;
+         margin-bottom: 6px;
+       }
+       
+       .page-subtitle {
+         font-size: 1rem;
+       }
+     }
+     
+     .filter-section {
+       margin-bottom: 24px;
+       padding: 0 16px;
+       flex-direction: column;
+       align-items: stretch;
+       gap: 12px;
+       
+       .filter-dropdown,
+       .search-field {
+         width: 100%;
+         min-width: unset;
+         max-width: unset;
+       }
+       
+       .create-campaign-button {
+         margin: 0;
+         width: 100%;
+         min-width: unset;
+       }
+     }
+     
+     .campaign-list-container {
+       padding: 0 16px;
+       
+       .campaign-grid {
+         grid-template-columns: 1fr;
+         gap: 16px;
+         margin-bottom: 24px;
+         
+         .campaign-card {
+           .card-header {
+             padding: 16px 16px 12px;
+             
+             .campaign-title {
+               font-size: 1rem;
+               margin-bottom: 10px;
+               min-height: 2.4em;
+             }
+             
+             .campaign-meta {
+               margin-bottom: 12px;
+               
+               .campaign-date {
+                 font-size: 0.85rem;
+               }
+               
+               .status-badge {
+                 padding: 3px 10px;
+                 font-size: 0.75rem;
+               }
+             }
+           }
+           
+           .card-image {
+             height: 160px;
+           }
+           
+           .card-actions {
+             padding: 12px 16px;
+             
+             .view-details-button {
+               padding: 8px 12px;
+               font-size: 0.9rem;
+             }
+           }
+         }
+       }
+     }
+     
+     .empty-state-content {
+       padding: 60px 16px;
+       
+       .empty-icon-wrapper {
+         margin-bottom: 24px;
+         
+         .empty-icon {
+           width: 64px;
+           height: 64px;
+         }
+       }
+       
+       .empty-state-title {
+         font-size: 1.25rem;
+         margin-bottom: 12px;
+       }
+       
+       .empty-state-description {
+         font-size: 0.9rem;
+         margin-bottom: 24px;
+       }
+       
+       .create-first-campaign-button {
+         padding: 14px 24px;
+         font-size: 1rem;
+         min-width: 180px;
+         height: 48px;
+       }
+     }
+   }
+   
+   /* Tablet and larger screens */
+   @media (min-width: 768px) {
+     .campaign-list-container .campaign-grid {
+       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+       gap: 28px;
+     }
+   }
+   
+   @media (min-width: 1024px) {
+     .campaign-list-container .campaign-grid {
+       grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+       gap: 32px;
+     }
+   }

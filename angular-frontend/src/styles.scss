@@ -1,0 +1,183 @@
+@use '@angular/material' as mat;
+
+
+@include mat.core();
+
+$solara-orange: #ff6b35;
+
+$custom-orange: (
+  50: lighten($solara-orange, 45%),
+  100: lighten($solara-orange, 35%),
+  200: lighten($solara-orange, 25%),
+  300: lighten($solara-orange, 15%),
+  400: lighten($solara-orange, 5%),
+  500: $solara-orange,
+  600: darken($solara-orange, 5%),
+  700: darken($solara-orange, 15%),
+  800: darken($solara-orange, 25%),
+  900: darken($solara-orange, 35%),
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+
+$light-primary: mat.define-palette($custom-orange, 500, 100, 900);
+$light-accent: mat.define-palette(mat.$grey-palette, 100, 50, 200);
+$light-warn: mat.define-palette(mat.$red-palette);
+
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: $light-primary,
+    accent: $light-accent,
+    warn: $light-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+
+$dark-primary: mat.define-palette($custom-orange, 500, 100, 900);
+$dark-accent: mat.define-palette(mat.$grey-palette, 800, 600, 900);
+$dark-warn: mat.define-palette(mat.$red-palette);
+
+$dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $dark-primary,
+    accent: $dark-accent,
+    warn: $dark-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+
+@include mat.all-component-themes($light-theme);
+
+
+.dark-theme {
+  @include mat.all-component-colors($dark-theme);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border: none !important;
+  outline: none !important;
+}
+
+:root {
+  --card-bg: #f5f5f5;
+  --text-primary: #111;
+  --text-secondary: #6b6b6b;
+  --header-bg: white;
+  --content-bg: #f8f9fa;
+
+
+  --campaign-card-bg: #ffffff;
+  --campaign-card-border: #e0e0e0;
+  --campaign-card-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+  --campaign-card-shadow-hover: 0px 8px 24px rgba(0,0,0,0.12);
+  --campaign-input-bg: #fafafa;
+  --campaign-input-bg-hover: #f5f5f5;
+  --campaign-label-color: #5F6368;
+  --campaign-placeholder-color: #9aa0a6;
+  --campaign-cancel-button-color: #6B6B6B;
+  --campaign-cancel-button-hover-bg: rgba(0, 0, 0, 0.04);
+  --campaign-cancel-button-hover-color: #111;
+  --campaign-submit-button-bg: #ff6b35;
+  --campaign-submit-button-color: white;
+  --campaign-submit-button-hover-bg: #e55a2b;
+  --campaign-submit-button-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  --campaign-submit-button-disabled-bg: #f1f3f4;
+  --campaign-submit-button-disabled-color: #9aa0a6;
+
+
+  --back-button-hover-bg: rgba(0, 0, 0, 0.04);
+
+  --dashboard-button-hover-bg: rgba(0, 0, 0, 0.04);
+
+  --card-border: #e0e0e0;
+  --card-border-hover: #d0d0d0;
+  --card-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+  --card-shadow-hover: 0px 8px 24px rgba(0,0,0,0.12);
+  --button-hover-bg: rgba(0, 0, 0, 0.04);
+}
+
+body.dark-theme {
+  --card-bg: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --header-bg: #121212;
+  --content-bg: #1e1e1e;
+
+  --campaign-card-bg: #2a2a2a;
+  --campaign-card-border: #444;
+  --campaign-card-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+  --campaign-card-shadow-hover: 0px 8px 24px rgba(0,0,0,0.4);
+  --campaign-input-bg: #1f1f1f;
+  --campaign-input-bg-hover: #252525;
+  --campaign-label-color: #e0e0e0;
+  --campaign-placeholder-color: #9e9e9e;
+  --campaign-cancel-button-color: #b0b0b0;
+  --campaign-cancel-button-hover-bg: rgba(255, 107, 53, 0.1);
+  --campaign-cancel-button-hover-color: #ff6b35;
+  --campaign-submit-button-bg: #ff6b35;
+  --campaign-submit-button-color: #FFFFFF;
+  --campaign-submit-button-hover-bg: #ff8250;
+  --campaign-submit-button-shadow: 0 4px 12px rgba(255, 130, 80, 0.4);
+  --campaign-submit-button-disabled-bg: #333;
+  --campaign-submit-button-disabled-color: #777;
+
+  --back-button-hover-bg: rgba(255, 255, 255, 0.1);
+
+  --dashboard-button-hover-bg: rgba(255, 255, 255, 0.1);
+
+  --card-border: #444;
+  --card-border-hover: #555;
+  --card-shadow: 0px 2px 8px rgba(0,0,0,0.3);
+  --card-shadow-hover: 0px 8px 24px rgba(0,0,0,0.4);
+  --button-hover-bg: rgba(255, 255, 255, 0.1);
+}
+
+// Light theme (default)
+body {
+  background-color: var(--content-bg);
+  color: var(--text-primary);
+}
+
+// Dark theme
+body.dark-theme {
+  background-color: var(--content-bg);
+  color: var(--text-primary);
+}
+
+
+.mat-mdc-toolbar {
+  transition: background-color 0.3s ease;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: var(--header-bg) !important;
+}
+
+body:not(.dark-theme) .mat-mdc-toolbar {
+  background-color: var(--header-bg) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+body.dark-theme .mat-mdc-toolbar {
+  background-color: var(--header-bg) !important;
+  backdrop-filter: blur(10px) !important;
+}

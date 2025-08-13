@@ -1,0 +1,32 @@
+# Node / Angular / NestJS
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+.angular/
+.angular/cache
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Env & local configs
+.env
+*.local
+.env.*.local
+
+# Editors/OS
+.DS_Store
+.idea/
+.vscode/
+
+# Docker / DB
+postgres-data/
+*.pid
+
+# Generated output
+output/
